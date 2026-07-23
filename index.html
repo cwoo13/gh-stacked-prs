@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacked PRs - GitHub Pull Request Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Stacked PRs</h1>
+                <p class="tagline">Manage your GitHub stacked pull requests with ease</p>
+            </div>
+            <button class="btn-primary" id="connectBtn">Connect GitHub</button>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <!-- Sidebar Navigation -->
+                <aside class="sidebar">
+                    <nav>
+                        <div class="nav-section">
+                            <h3>Navigation</h3>
+                            <ul>
+                                <li><a href="#" class="nav-link active" data-view="stacks">My Stacks</a></li>
+                                <li><a href="#" class="nav-link" data-view="prs">Pull Requests</a></li>
+                                <li><a href="#" class="nav-link" data-view="activity">Activity</a></li>
+                                <li><a href="#" class="nav-link" data-view="settings">Settings</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-section">
+                            <h3>Recent Repositories</h3>
+                            <ul>
+                                <li><a href="#" class="repo-link">facebook/react</a></li>
+                                <li><a href="#" class="repo-link">kubernetes/kubernetes</a></li>
+                                <li><a href="#" class="repo-link">torvalds/linux</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </aside>
+
+                <!-- Main Content Area -->
+                <section class="main-content">
+                    <!-- Stacks View -->
+                    <div id="stacks-view" class="view active">
+                        <div class="view-header">
+                            <h2>My PR Stacks</h2>
+                            <button class="btn-secondary" id="newStackBtn">+ New Stack</button>
+                        </div>
+                        
+                        <div class="stacks-container">
+                            <!-- Stack Card 1 -->
+                            <div class="stack-card">
+                                <div class="stack-header">
+                                    <h3>Feature: Dark Mode Support</h3>
+                                    <span class="badge badge-active">3 PRs</span>
+                                </div>
+                                <div class="stack-body">
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1234</span>
+                                        <span class="pr-title">Add dark mode toggle to settings</span>
+                                        <span class="badge badge-draft">DRAFT</span>
+                                    </div>
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1235</span>
+                                        <span class="pr-title">Implement CSS theme variables</span>
+                                        <span class="badge badge-review">REVIEW</span>
+                                    </div>
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1236</span>
+                                        <span class="pr-title">Update documentation for themes</span>
+                                        <span class="badge badge-approved">APPROVED</span>
+                                    </div>
+                                </div>
+                                <div class="stack-footer">
+                                    <button class="btn-small">View Details</button>
+                                    <button class="btn-small btn-danger">Delete Stack</button>
+                                </div>
+                            </div>
+
+                            <!-- Stack Card 2 -->
+                            <div class="stack-card">
+                                <div class="stack-header">
+                                    <h3>Refactor: API Response Handler</h3>
+                                    <span class="badge badge-active">2 PRs</span>
+                                </div>
+                                <div class="stack-body">
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1220</span>
+                                        <span class="pr-title">Refactor error handling middleware</span>
+                                        <span class="badge badge-approved">APPROVED</span>
+                                    </div>
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1221</span>
+                                        <span class="pr-title">Add retry logic and exponential backoff</span>
+                                        <span class="badge badge-review">REVIEW</span>
+                                    </div>
+                                </div>
+                                <div class="stack-footer">
+                                    <button class="btn-small">View Details</button>
+                                    <button class="btn-small btn-danger">Delete Stack</button>
+                                </div>
+                            </div>
+
+                            <!-- Stack Card 3 -->
+                            <div class="stack-card">
+                                <div class="stack-header">
+                                    <h3>Chore: Update Dependencies</h3>
+                                    <span class="badge badge-active">1 PR</span>
+                                </div>
+                                <div class="stack-body">
+                                    <div class="pr-item">
+                                        <span class="pr-number">#1215</span>
+                                        <span class="pr-title">Update React and TypeScript versions</span>
+                                        <span class="badge badge-draft">DRAFT</span>
+                                    </div>
+                                </div>
+                                <div class="stack-footer">
+                                    <button class="btn-small">View Details</button>
+                                    <button class="btn-small btn-danger">Delete Stack</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pull Requests View -->
+                    <div id="prs-view" class="view">
+                        <div class="view-header">
+                            <h2>All Pull Requests</h2>
+                            <div class="filters">
+                                <input type="text" placeholder="Search PRs..." class="search-input">
+                                <select class="filter-select">
+                                    <option>All States</option>
+                                    <option>Draft</option>
+                                    <option>Review</option>
+                                    <option>Approved</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <table class="pr-table">
+                            <thead>
+                                <tr>
+                                    <th>PR Number</th>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Repository</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1236</td>
+                                    <td>Update documentation for themes</td>
+                                    <td><span class="badge badge-approved">APPROVED</span></td>
+                                    <td>facebook/react</td>
+                                    <td>2 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1235</td>
+                                    <td>Implement CSS theme variables</td>
+                                    <td><span class="badge badge-review">REVIEW</span></td>
+                                    <td>facebook/react</td>
+                                    <td>5 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1234</td>
+                                    <td>Add dark mode toggle to settings</td>
+                                    <td><span class="badge badge-draft">DRAFT</span></td>
+                                    <td>facebook/react</td>
+                                    <td>1 day ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1221</td>
+                                    <td>Add retry logic and exponential backoff</td>
+                                    <td><span class="badge badge-review">REVIEW</span></td>
+                                    <td>kubernetes/kubernetes</td>
+                                    <td>3 days ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1220</td>
+                                    <td>Refactor error handling middleware</td>
+                                    <td><span class="badge badge-approved">APPROVED</span></td>
+                                    <td>kubernetes/kubernetes</td>
+                                    <td>4 days ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Activity View -->
+                    <div id="activity-view" class="view">
+                        <div class="view-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon">✓</div>
+                                <div class="activity-content">
+                                    <h4>PR #1236 was approved</h4>
+                                    <p>Update documentation for themes - facebook/react</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">💬</div>
+                                <div class="activity-content">
+                                    <h4>New comment on PR #1235</h4>
+                                    <p>"Great implementation! Just a few minor suggestions..." - Implement CSS theme variables</p>
+                                    <span class="activity-time">5 hours ago</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">📝</div>
+                                <div class="activity-content">
+                                    <h4>PR #1234 created</h4>
+                                    <p>Add dark mode toggle to settings - facebook/react</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">🔄</div>
+                                <div class="activity-content">
+                                    <h4>Stack created: Feature: Dark Mode Support</h4>
+                                    <p>3 pull requests added to stack</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">✓</div>
+                                <div class="activity-content">
+                                    <h4>PR #1220 was approved</h4>
+                                    <p>Refactor error handling middleware - kubernetes/kubernetes</p>
+                                    <span class="activity-time">4 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings View -->
+                    <div id="settings-view" class="view">
+                        <div class="view-header">
+                            <h2>Settings</h2>
+                        </div>
+                        
+                        <div class="settings-container">
+                            <div class="settings-section">
+                                <h3>GitHub Connection</h3>
+                                <div class="settings-item">
+                                    <label>Connected Account:</label>
+                                    <p class="setting-value">cwoo13</p>
+                                </div>
+                                <div class="settings-item">
+                                    <button class="btn-secondary">Disconnect</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Notifications</h3>
+                                <div class="settings-item">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        Notify on PR comments
+                                    </label>
+                                </div>
+                                <div class="settings-item">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        Notify on PR approvals
+                                    </label>
+                                </div>
+                                <div class="settings-item">
+                                    <label>
+                                        <input type="checkbox">
+                                        Notify on PR conflicts
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Preferences</h3>
+                                <div class="settings-item">
+                                    <label>Theme:</label>
+                                    <select>
+                                        <option>Light</option>
+                                        <option>Dark</option>
+                                        <option>Auto</option>
+                                    </select>
+                                </div>
+                                <div class="settings-item">
+                                    <label>Auto-refresh interval (seconds):</label>
+                                    <input type="number" value="30" min="5">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Stacked PRs. Built for efficient GitHub PR management.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
